@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PlayZone — коллекция быстрых браузерных игр: Змейка, 2048, Сапёр, Мемори, Крестики-нолики и Арканоид.">
+  <meta name="description" content="PlayZone — коллекция браузерных игр: Змейка, 2048, Сапёр, Мемори, Крестики-нолики, Арканоид, бой с Сансом и UPGRADER на Яндекс Играх.">
   <meta name="theme-color" content="#080b13">
   <title>PlayZone — играй прямо в браузере</title>
   <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
@@ -60,7 +60,7 @@
         <button class="nav-link" type="button" data-view="catalog">
           <svg class="icon"><use href="#i-grid"></use></svg>
           <span>Все игры</span>
-          <span class="nav-badge">7</span>
+          <span class="nav-badge">8</span>
         </button>
         <button class="nav-link" type="button" data-view="favorites">
           <svg class="icon"><use href="#i-heart"></use></svg>
@@ -89,7 +89,7 @@
 
       <div class="sidebar-foot">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>7 игр · без установок</span>
+        <span>8 игр · без установок</span>
       </div>
     </aside>
 
@@ -126,7 +126,7 @@
             <div class="hero-copy">
               <span class="eyebrow"><span class="eyebrow-dot"></span> Твоя игровая площадка</span>
               <h1>Твой следующий <em>рекорд</em> — уже здесь.</h1>
-              <p class="hero-lead">Семь игр в одном месте — от быстрых головоломок до легендарного боя с Сансом. Никаких установок и лишних шагов.</p>
+              <p class="hero-lead">Восемь игр в одном месте — от быстрых головоломок до легендарного боя с Сансом. Никаких установок и лишних шагов.</p>
               <div class="hero-actions">
                 <button class="btn btn-primary btn-lg" type="button" data-play="snake">
                   <svg class="icon"><use href="#i-play"></use></svg>
@@ -138,7 +138,7 @@
                 </button>
               </div>
               <div class="hero-facts" aria-label="Преимущества PlayZone">
-                <div><strong>7</strong><span>игр на выбор</span></div>
+                <div><strong>8</strong><span>игр на выбор</span></div>
                 <i aria-hidden="true"></i>
                 <div><strong>0</strong><span>установок</span></div>
                 <i aria-hidden="true"></i>
@@ -218,7 +218,7 @@
             <div>
               <p class="kicker">Коллекция PlayZone</p>
               <h1>Все игры</h1>
-              <p class="page-sub" id="catalogSubtitle">Семь игр — и каждая на один клик от старта.</p>
+              <p class="page-sub" id="catalogSubtitle">Восемь игр — и каждая на один клик от старта.</p>
             </div>
             <div class="category-pills" id="categoryPills" role="group" aria-label="Фильтр по жанрам">
               <button class="pill is-active" type="button" data-category="all">Все</button>
@@ -226,6 +226,7 @@
               <button class="pill" type="button" data-category="arcade">Аркады</button>
               <button class="pill" type="button" data-category="logic">Логика</button>
               <button class="pill" type="button" data-category="memory">Память</button>
+              <button class="pill" type="button" data-category="simulator">Симуляторы</button>
             </div>
           </div>
           <div class="game-grid" id="catalogGrid"></div>
@@ -275,7 +276,13 @@
 
         <footer class="footer">
           <span>PlayZone <span class="footer-dot">•</span> <span id="footerYear">2026</span></span>
-          <span>Сделано для игры без лишних шагов.</span>
+          <span class="footer-links">
+            <a class="footer-link" id="localStatsLink" href="/stats" target="_blank" rel="noopener" hidden>
+              <svg class="icon"><use href="#i-clock"></use></svg>
+              Посещаемость
+            </a>
+            <span>Сделано для игры без лишних шагов.</span>
+          </span>
         </footer>
       </main>
     </div>

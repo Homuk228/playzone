@@ -40,6 +40,26 @@
       isNew: true,
     },
     {
+      id: "upgrader",
+      title: "UPGRADER: Прокачай свой инвентарь!",
+      category: "Симулятор",
+      categoryKey: "simulator",
+      description: "Симулятор апгрейда скинов CS2: выбирай предмет, назначай цель подороже и крути рулетку. Три режима, контракты, более 1000 скинов и ежедневные награды.",
+      keys: "Яндекс Игры · новая вкладка",
+      icon: "UP",
+      wordIcon: true,
+      accent: "#7edcff",
+      hideRecord: true,
+      hint: "Игра открывается на официальной странице Яндекс Игр в новой вкладке.",
+      controls: ["Яндекс Игры", "Новая вкладка"],
+      search: "upgrader апгрейдер прокачай свой инвентарь скины cs2 кейсы рулетка апгрейд симулятор яндекс игры k0reshov upgrade inventory",
+      externalUrl: "https://yandex.ru/games/app/upgrader-prokachai-svoi-inventar-512326",
+      externalLabel: "Яндекс Игры",
+      popular: true,
+      featured: true,
+      isNew: true,
+    },
+    {
       id: "snake",
       title: "Змейка: Неон",
       category: "Аркада",
@@ -195,6 +215,58 @@
   /* ---------- Иллюстрации для карточек ---------- */
 
   const ART = {
+    upgrader: `
+      <svg viewBox="0 0 380 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ugCard" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a385c"/>
+            <stop offset="1" stop-color="#11182e"/>
+          </linearGradient>
+          <radialGradient id="ugWheel" cx=".5" cy=".42" r=".64">
+            <stop offset="0" stop-color="#1e3253"/>
+            <stop offset=".62" stop-color="#121b34"/>
+            <stop offset="1" stop-color="#0b1225"/>
+          </radialGradient>
+        </defs>
+        <g opacity=".38" stroke="#86a9e8" stroke-width="1">
+          <path d="M0 35h380M0 154h380" opacity=".16"/>
+          <path d="M196 0v190" stroke-dasharray="3 8" opacity=".25"/>
+        </g>
+        <g transform="translate(23 60) rotate(-8 55 52)">
+          <rect width="121" height="104" rx="17" fill="url(#ugCard)" stroke="#8ee5ff" stroke-opacity=".48"/>
+          <rect x="9" y="9" width="103" height="51" rx="10" fill="#0a1121"/>
+          <path d="M20 44l47-19 31 5-2 7-24 5-8 14-16-2 7-13-24 9-5 10-12-4z" fill="#7edcff" fill-opacity=".86"/>
+          <rect x="13" y="71" width="54" height="7" rx="3.5" fill="#dceaff"/>
+          <rect x="13" y="84" width="31" height="5" rx="2.5" fill="#7c8fb6"/>
+          <text x="69" y="94" fill="#7edcff" font-family="Arial,sans-serif" font-size="11" font-weight="700">2 400 ₽</text>
+        </g>
+        <g transform="translate(64 37) rotate(5 55 51)" opacity=".98">
+          <rect width="113" height="98" rx="16" fill="url(#ugCard)" stroke="#ffc07a" stroke-opacity=".57"/>
+          <rect x="9" y="9" width="95" height="47" rx="10" fill="#0a1121"/>
+          <path d="M21 43l27-22 13 4 8-5 20 7-4 8-18 2-17 13-13-1 5-10-12 5-8 8-10-3z" fill="#ffc07a" fill-opacity=".9"/>
+          <rect x="13" y="66" width="51" height="7" rx="3.5" fill="#ffeedb"/>
+          <text x="13" y="88" fill="#ffc07a" font-family="Arial,sans-serif" font-size="11" font-weight="700">12 800 ₽</text>
+        </g>
+        <g transform="translate(180 63)">
+          <rect x="0" y="5" width="50" height="41" rx="13" fill="#0c1428" fill-opacity=".8" stroke="#7edcff" stroke-opacity=".3"/>
+          <text x="10" y="23" fill="#91ecff" font-family="Arial,sans-serif" font-size="7.5" font-weight="800">UPGRADE</text>
+          <text x="15" y="38" fill="#7f92b9" font-family="Arial,sans-serif" font-size="7" font-weight="700">100%</text>
+          <path d="M25 56v25m0-25-8 8m8-8 8 8m-8 17-8-8m8 8 8-8" stroke="#7edcff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(300 99)">
+          <circle r="69" fill="#0a1124" stroke="#7edcff" stroke-opacity=".2"/>
+          <circle r="57" fill="url(#ugWheel)" stroke="#7edcff" stroke-opacity=".58" stroke-width="2"/>
+          <g stroke="#d4f5ff" stroke-opacity=".35" stroke-width="1.5">
+            <path d="M0-55v33M27-48 12-18M48-27 18-12M55 0H22M48 27 18 12M27 48 12 18M0 55V22M-27 48-12 18M-48 27-18 12M-55 0h-33M-48-27-18-12M-27-48-12-18"/>
+          </g>
+          <circle r="27" fill="#0a1328" stroke="#7edcff" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M-6-10 11 0-6 10z" fill="#7edcff"/>
+          <path d="M0-74l6 10h-12z" fill="#ffc07a"/>
+          <circle r="3" fill="#ffc07a"/>
+        </g>
+        <circle cx="350" cy="25" r="2.5" fill="#7edcff" opacity=".65"/>
+        <circle cx="211" cy="167" r="2.5" fill="#ffc07a" opacity=".7"/>
+      </svg>`,
     sans: `
       <span class="art-sans-word" aria-hidden="true">MEGALOVANIA</span>
       <span class="art-sans-slash art-sans-slash--one"></span>
@@ -436,22 +508,33 @@
 
   function cardHtml(meta) {
     const isFavorite = state.favorites.has(meta.id);
+    const isExternal = Boolean(meta.externalUrl);
     const raw = rawRecord(meta.id);
-    const showBest = raw !== undefined && !(meta.recordMode === "max" && raw <= 0);
+    const showBest = !isExternal && raw !== undefined && !(meta.recordMode === "max" && raw <= 0);
     const best = showBest ? `<span class="game-best">${escapeHtml(meta.formatRecord(raw))}</span>` : "";
     const favLabel = `${isFavorite ? "Убрать" : "Добавить"} «${meta.title}» ${isFavorite ? "из избранного" : "в избранное"}`;
     const classes = ["game-card", `theme-${meta.id}`];
     if (meta.featured) classes.push("game-card--feature");
+    if (isExternal) classes.push("game-card--external");
     const newPill = meta.isNew ? '<span class="new-pill">Новинка</span>' : "";
     const badgeClass = meta.isNew ? "genre-badge genre-badge--shifted" : "genre-badge";
+    const externalPill = isExternal
+      ? `<span class="external-pill">${escapeHtml(meta.externalLabel || "Внешняя игра")} <span aria-hidden="true">↗</span></span>`
+      : "";
+    const launchOpen = isExternal
+      ? `<a class="game-launch" href="${escapeHtml(meta.externalUrl)}" target="_blank" rel="noopener noreferrer" data-external="${escapeHtml(meta.id)}" aria-label="Открыть игру «${escapeHtml(meta.title)}» на официальной странице Яндекс Игр в новой вкладке">`
+      : `<button class="game-launch" type="button" data-play="${meta.id}" aria-label="Играть: ${escapeHtml(meta.title)}">`;
+    const launchClose = isExternal ? "</a>" : "</button>";
+    const actionText = isExternal ? "Открыть" : "Играть";
 
     return `
       <article class="${classes.join(" ")}" data-game="${meta.id}">
-        <button class="game-launch" type="button" data-play="${meta.id}" aria-label="Играть: ${escapeHtml(meta.title)}">
+        ${launchOpen}
           <div class="game-art art-${meta.id}">
             ${ART[meta.id]}
             ${newPill}
             <span class="${badgeClass}">${escapeHtml(meta.category)}</span>
+            ${externalPill}
           </div>
           <div class="game-info">
             <div class="game-title-row">
@@ -461,10 +544,10 @@
             <p class="game-desc">${escapeHtml(meta.description)}</p>
             <div class="game-meta">
               <span class="game-keys">${icon("gamepad")}${escapeHtml(meta.keys)}</span>
-              <span class="game-go">Играть ${icon("arrow-right")}</span>
+              <span class="game-go">${actionText} ${icon("arrow-right")}</span>
             </div>
           </div>
-        </button>
+        ${launchClose}
         <button class="fav-button${isFavorite ? " is-favorite" : ""}" type="button" data-favorite="${meta.id}" aria-pressed="${isFavorite}" aria-label="${escapeHtml(favLabel)}" title="${isFavorite ? "Убрать из избранного" : "В избранное"}">
           ${icon("star")}
         </button>
@@ -510,7 +593,7 @@
       const active = $("#categoryPills .pill.is-active");
       els.catalogSubtitle.textContent = `${active?.textContent || "Выбранный жанр"} — ${list.length} ${plural(list.length, ["игра", "игры", "игр"])}.`;
     } else {
-      els.catalogSubtitle.textContent = "Семь игр — и каждая на один клик от старта.";
+      els.catalogSubtitle.textContent = "Восемь игр — и каждая на один клик от старта.";
     }
   }
 
@@ -728,7 +811,7 @@
   }
 
   function randomGame() {
-    const pool = GAMES.filter((meta) => meta.id !== state.lastRandom);
+    const pool = GAMES.filter((meta) => !meta.externalUrl && meta.id !== state.lastRandom);
     const meta = pool[Math.floor(Math.random() * pool.length)] || GAMES[0];
     state.lastRandom = meta.id;
     openGame(meta.id);
@@ -778,6 +861,16 @@
       if (play) {
         event.preventDefault();
         openGame(play.dataset.play);
+        return;
+      }
+
+      const external = target.closest("[data-external]");
+      if (external) {
+        const externalMeta = GAMES_BY_ID[external.dataset.external];
+        if (externalMeta && externalMeta.externalUrl) {
+          rememberRecent(externalMeta.id);
+          showToast(`Открываю «${externalMeta.title}» на Яндекс Играх…`);
+        }
         return;
       }
 
@@ -902,6 +995,12 @@
   function init() {
     const year = $("#footerYear");
     if (year) year.textContent = String(new Date().getFullYear());
+    // Панель посещаемости есть только у локального сервера — на GitHub Pages
+    // эта ссылка остаётся скрытой.
+    const localStatsLink = $("#localStatsLink");
+    if (localStatsLink && ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostname)) {
+      localStatsLink.hidden = false;
+    }
     // Старый рекорд скользящей 2048 несовместим с новой механикой «2048: Линия» 8×5.
     try {
       if (window.localStorage.getItem("playzone:block2048:version") !== "6") {
@@ -919,7 +1018,11 @@
     // Прямая ссылка на игру: /?game=snake (удобно для закладок и тестов).
     const requestedGame = new URLSearchParams(window.location.search).get("game");
     if (requestedGame && GAMES_BY_ID[requestedGame]) {
-      window.setTimeout(() => openGame(requestedGame), 40);
+      if (GAMES_BY_ID[requestedGame].externalUrl) {
+        window.setTimeout(() => window.location.assign(GAMES_BY_ID[requestedGame].externalUrl), 40);
+      } else {
+        window.setTimeout(() => openGame(requestedGame), 40);
+      }
     }
 
     document.documentElement.dataset.appReady = "true";
