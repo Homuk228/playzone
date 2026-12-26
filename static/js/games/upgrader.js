@@ -528,10 +528,10 @@
         const duration = ui.fast ? 70 : 1900;
         const needle = root.querySelector(".ug-wheel-needle");
         if (needle) {
-          needle.style.transition = "none";
+          needle.style.setProperty("--spin-ms", "0ms");
           needle.style.transform = "rotate(0deg)";
           void needle.offsetWidth;
-          needle.style.transition = `transform ${duration}ms cubic-bezier(.12,.72,.16,1)`;
+          needle.style.setProperty("--spin-ms", `${duration}ms`);
           needle.style.transform = `rotate(${360 * 5 + angle}deg)`;
         }
         later(() => {
