@@ -41,20 +41,22 @@
     },
     {
       id: "upgrader",
-      title: "UPGRADER: Прокачай свой инвентарь!",
+      title: "Апгрейдер: Прокачай инвентарь",
       category: "Симулятор",
       categoryKey: "simulator",
-      description: "Симулятор апгрейда скинов CS2: выбирай предмет, назначай цель подороже и крути рулетку. Три режима, контракты, более 1000 скинов и ежедневные награды.",
-      keys: "Яндекс Игры · новая вкладка",
+      description: "Прокачивай предметы в рулетке, сражайся с ботами за дроп и подписывай контракты. Покупай, продавай и охоться за легендарками.",
+      keys: "Мышь / касание",
       icon: "UP",
       wordIcon: true,
       accent: "#7edcff",
+      recordLabel: "Рекорд",
+      recordMode: "max",
+      emptyRecord: 0,
+      formatRecord: intText,
       hideRecord: true,
-      hint: "Игра открывается на официальной странице Яндекс Игр в новой вкладке.",
-      controls: ["Яндекс Игры", "Новая вкладка"],
-      search: "upgrader апгрейдер прокачай свой инвентарь скины cs2 кейсы рулетка апгрейд симулятор яндекс игры k0reshov upgrade inventory",
-      externalUrl: "https://yandex.ru/games/app/upgrader-prokachai-svoi-inventar-512326",
-      externalLabel: "Яндекс Игры",
+      hint: "Выбери предмет в инвентаре, затем цель справа и крути рулетку. Шанс зависит от ставки и цены цели.",
+      controls: ["Апгрейд", "Сражения", "Контракт"],
+      search: "апгрейдер upgrader апгрейд инвентарь предметы рулетка прокачка сражения боты контракт магазин симулятор",
       popular: true,
       featured: true,
       isNew: true,
@@ -508,33 +510,22 @@
 
   function cardHtml(meta) {
     const isFavorite = state.favorites.has(meta.id);
-    const isExternal = Boolean(meta.externalUrl);
     const raw = rawRecord(meta.id);
-    const showBest = !isExternal && raw !== undefined && !(meta.recordMode === "max" && raw <= 0);
+    const showBest = raw !== undefined && !(meta.recordMode === "max" && raw <= 0);
     const best = showBest ? `<span class="game-best">${escapeHtml(meta.formatRecord(raw))}</span>` : "";
     const favLabel = `${isFavorite ? "Убрать" : "Добавить"} «${meta.title}» ${isFavorite ? "из избранного" : "в избранное"}`;
     const classes = ["game-card", `theme-${meta.id}`];
     if (meta.featured) classes.push("game-card--feature");
-    if (isExternal) classes.push("game-card--external");
     const newPill = meta.isNew ? '<span class="new-pill">Новинка</span>' : "";
     const badgeClass = meta.isNew ? "genre-badge genre-badge--shifted" : "genre-badge";
-    const externalPill = isExternal
-      ? `<span class="external-pill">${escapeHtml(meta.externalLabel || "Внешняя игра")} <span aria-hidden="true">↗</span></span>`
-      : "";
-    const launchOpen = isExternal
-      ? `<a class="game-launch" href="${escapeHtml(meta.externalUrl)}" target="_blank" rel="noopener noreferrer" data-external="${escapeHtml(meta.id)}" aria-label="Открыть игру «${escapeHtml(meta.title)}» на официальной странице Яндекс Игр в новой вкладке">`
-      : `<button class="game-launch" type="button" data-play="${meta.id}" aria-label="Играть: ${escapeHtml(meta.title)}">`;
-    const launchClose = isExternal ? "</a>" : "</button>";
-    const actionText = isExternal ? "Открыть" : "Играть";
 
     return `
       <article class="${classes.join(" ")}" data-game="${meta.id}">
-        ${launchOpen}
+        <button class="game-launch" type="button" data-play="${meta.id}" aria-label="Играть: ${escapeHtml(meta.title)}">
           <div class="game-art art-${meta.id}">
             ${ART[meta.id]}
             ${newPill}
             <span class="${badgeClass}">${escapeHtml(meta.category)}</span>
-            ${externalPill}
           </div>
           <div class="game-info">
             <div class="game-title-row">
@@ -544,10 +535,10 @@
             <p class="game-desc">${escapeHtml(meta.description)}</p>
             <div class="game-meta">
               <span class="game-keys">${icon("gamepad")}${escapeHtml(meta.keys)}</span>
-              <span class="game-go">${actionText} ${icon("arrow-right")}</span>
+              <span class="game-go">Играть ${icon("arrow-right")}</span>
             </div>
           </div>
-        ${launchClose}
+        </button>
         <button class="fav-button${isFavorite ? " is-favorite" : ""}" type="button" data-favorite="${meta.id}" aria-pressed="${isFavorite}" aria-label="${escapeHtml(favLabel)}" title="${isFavorite ? "Убрать из избранного" : "В избранное"}">
           ${icon("star")}
         </button>
@@ -811,7 +802,7 @@
   }
 
   function randomGame() {
-    const pool = GAMES.filter((meta) => !meta.externalUrl && meta.id !== state.lastRandom);
+    const pool = GAMES.filter((meta) => meta.id !== state.lastRandom);
     const meta = pool[Math.floor(Math.random() * pool.length)] || GAMES[0];
     state.lastRandom = meta.id;
     openGame(meta.id);
@@ -861,16 +852,6 @@
       if (play) {
         event.preventDefault();
         openGame(play.dataset.play);
-        return;
-      }
-
-      const external = target.closest("[data-external]");
-      if (external) {
-        const externalMeta = GAMES_BY_ID[external.dataset.external];
-        if (externalMeta && externalMeta.externalUrl) {
-          rememberRecent(externalMeta.id);
-          showToast(`Открываю «${externalMeta.title}» на Яндекс Играх…`);
-        }
         return;
       }
 
@@ -1018,11 +999,7 @@
     // Прямая ссылка на игру: /?game=snake (удобно для закладок и тестов).
     const requestedGame = new URLSearchParams(window.location.search).get("game");
     if (requestedGame && GAMES_BY_ID[requestedGame]) {
-      if (GAMES_BY_ID[requestedGame].externalUrl) {
-        window.setTimeout(() => window.location.assign(GAMES_BY_ID[requestedGame].externalUrl), 40);
-      } else {
-        window.setTimeout(() => openGame(requestedGame), 40);
-      }
+      window.setTimeout(() => openGame(requestedGame), 40);
     }
 
     document.documentElement.dataset.appReady = "true";
